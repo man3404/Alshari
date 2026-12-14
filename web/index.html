@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Livora">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Livora">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>Livora</title>
+  <link rel="manifest" href="manifest.json">
+  <script>
+    (async function () {
+      try {
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.unregister()));
+        }
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.filter(k => k.startsWith('flutter-')).map(k => caches.delete(k)));
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      let currentVersion = null;
+      async function getVersion() {
+        const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+        const j = await res.json();
+        return j.version + '+' + j.build_number;
+      }
+      async function check() {
+        try {
+          const v = await getVersion();
+          console.log('[Livora] version:', v, 'loaded:', currentVersion);
+          if (currentVersion === null) { currentVersion = v; return; }
+          if (v !== currentVersion) location.reload();
+        } catch (e) { console.log('[Livora] version check failed', e); }
+      }
+      check();
+      setInterval(check, 60 * 1000);
+      window.addEventListener('focus', check);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+    })();
+  </script>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

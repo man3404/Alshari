@@ -1,0 +1,100 @@
+// ═════════════════════════════════════════════════════════════
+//  Livora — قواعد حماية المجموعات الجديدة
+//  أضِف هذه الكتل داخل:  match /databases/{database}/documents { ... }
+//  في ملف firestore.rules الحالي (لا تستبدل الملف كاملاً).
+//  إن كانت الدالتان signedIn / isAdmin موجودتين عندك مسبقاً فاحذفهما من هنا.
+// ═════════════════════════════════════════════════════════════
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // ⚠️ عدّل الشرط حسب طريقة تمييز المدير في مشروعك
+    function isAdmin() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', '') == 'admin';
+    }
+
+    // ─── المصروفات / المهام / الملاحظات: كل مستخدم يرى بياناته فقط ───
+    match /expenses/{id} {
+      allow read, update, delete: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.amount is number
+                    && request.resource.data.amount > 0;
+    }
+
+    match /tasks/{id} {
+      allow read, update, delete: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /notes/{id} {
+      allow read, update, delete: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // ─── أصحاب المهن ───
+    match /professionals/{id} {
+      // المعتمدون يظهرون للجميع، وصاحب الملف يرى ملفه، والمدير يرى الكل
+      allow read: if signedIn() && (
+        resource.data.isApproved == true ||
+        resource.data.uid == request.auth.uid ||
+        isAdmin());
+
+      // التسجيل الذاتي يبدأ دائماً غير معتمد وغير موثّق
+      allow create: if isAdmin() || (
+        signedIn() &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.isApproved == false &&
+        request.resource.data.isVerified == false &&
+        request.resource.data.rating == 0 &&
+        request.resource.data.ratingCount == 0 &&
+        request.resource.data.jobsCount == 0 &&
+        request.resource.data.get('isFeatured', false) == false);
+
+      // صاحب الملف يعدّل بياناته فقط — لا يغيّر الاعتماد أو التقييم
+      allow update: if isAdmin() || (
+        signedIn() &&
+        resource.data.uid == request.auth.uid &&
+        !request.resource.data.diff(resource.data).affectedKeys()
+          .hasAny(['uid', 'isApproved', 'isVerified', 'isFeatured', 'rating', 'ratingCount', 'jobsCount']));
+
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    // ─── جهاتي: أصحاب المهن الخاصين بكل مستخدم (لا يراها غيره) ───
+    match /users/{uid}/my_professionals/{id} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // ─── المحادثات ───
+    match /conversations/{cid} {
+      // resource == null: فحص وجود المحادثة قبل إنشائها أول مرة
+      allow read: if signedIn() && (
+        resource == null ||
+        request.auth.uid in resource.data.participants);
+
+      allow create: if signedIn() &&
+        request.resource.data.clientId == request.auth.uid &&
+        request.auth.uid in request.resource.data.participants &&
+        request.resource.data.participants.size() <= 2;
+
+      // المشاركون فقط، ولا يمكن تغيير أطراف المحادثة (الإضافة فقط حتى طرفين)
+      allow update: if signedIn() &&
+        request.auth.uid in resource.data.participants &&
+        request.resource.data.clientId == resource.data.clientId &&
+        request.resource.data.professionalId == resource.data.professionalId &&
+        request.resource.data.participants.hasAll(resource.data.participants) &&
+        request.resource.data.participants.size() <= 2;
+
+      allow delete: if false;
+
+      match /messages/{mid} {
+        allow read: if signedIn() &&
+          request.auth.uid in get(/databases/$(database)/documents/conversations/$(cid)).data.participants;
+        allow create: if signedIn() &&
+          request.resource.data.senderId == request.auth.uid &&
+          request.auth.uid in get(/databases/$(database)/documents/conversations/$(cid)).data.participants;
+        allow update, delete: if false;
+      }
+    }

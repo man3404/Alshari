@@ -1,0 +1,270 @@
+{
+  "project_info": {
+    "project_number": "119553219244",
+    "project_id": "livora-d362c",
+    "storage_bucket": "livora-d362c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:119553219244:android:ec1a8d5e05393c68221d09",
+        "android_client_info": {
+          "package_name": "com.example.app_learn"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "119553219244-704lhhvoj62dlcrb373jjooub9jmifpd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwSkBzy0y5HsJdjJr8k49a86H-YgZ3pCM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "119553219244-704lhhvoj62dlcrb373jjooub9jmifpd.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "119553219244-3u3cjfgd6apte0pj5ehlsb8e0e6sjumt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.ownerLiver"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:119553219244:android:24a1046f17b5417f221d09",
+        "android_client_info": {
+          "package_name": "com.example.liver"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "119553219244-704lhhvoj62dlcrb373jjooub9jmifpd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwSkBzy0y5HsJdjJr8k49a86H-YgZ3pCM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "119553219244-704lhhvoj62dlcrb373jjooub9jmifpd.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "119553219244-3u3cjfgd6apte0pj5ehlsb8e0e6sjumt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.ownerLiver"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:119553219244:android:d8fb3f991f5e3c0e221d09",
+        "android_client_info": {
+          "package_name": "com.example.livora_admin"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "119553219244-704lhhvoj62dlcrb373jjooub9jmifpd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwSkBzy0y5HsJdjJr8k49a86H-YgZ3pCM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "119553219244-704lhhvoj62dlcrb373jjooub9jmifpd.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "119553219244-3u3cjfgd6apte0pj5ehlsb8e0e6sjumt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.ownerLiver"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:119553219244:android:fa05b3f16dc2b531221d09",
+        "android_client_info": {
+          "package_name": "com.example.my_learn"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "119553219244-704lhhvoj62dlcrb373jjooub9jmifpd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwSkBzy0y5HsJdjJr8k49a86H-YgZ3pCM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "119553219244-704lhhvoj62dlcrb373jjooub9jmifpd.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "119553219244-3u3cjfgd6apte0pj5ehlsb8e0e6sjumt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.ownerLiver"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:119553219244:android:95aa78ad024cbc84221d09",
+        "android_client_info": {
+          "package_name": "com.example.owner_liver"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "119553219244-704lhhvoj62dlcrb373jjooub9jmifpd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwSkBzy0y5HsJdjJr8k49a86H-YgZ3pCM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "119553219244-704lhhvoj62dlcrb373jjooub9jmifpd.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "119553219244-3u3cjfgd6apte0pj5ehlsb8e0e6sjumt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.ownerLiver"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:119553219244:android:0d27692bf98d733a221d09",
+        "android_client_info": {
+          "package_name": "com.livora.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "119553219244-704lhhvoj62dlcrb373jjooub9jmifpd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwSkBzy0y5HsJdjJr8k49a86H-YgZ3pCM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "119553219244-704lhhvoj62dlcrb373jjooub9jmifpd.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "119553219244-3u3cjfgd6apte0pj5ehlsb8e0e6sjumt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.ownerLiver"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:119553219244:android:cd73480d4896b51d221d09",
+        "android_client_info": {
+          "package_name": "com.mansoursoft.liver"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "119553219244-141cbcf7e2jn307v5cdv615s3mf553v0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mansoursoft.liver",
+            "certificate_hash": "b78a2b7d32a0d5c90edf818f5ebd79ed188189e4"
+          }
+        },
+        {
+          "client_id": "119553219244-704lhhvoj62dlcrb373jjooub9jmifpd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwSkBzy0y5HsJdjJr8k49a86H-YgZ3pCM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "119553219244-704lhhvoj62dlcrb373jjooub9jmifpd.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "119553219244-3u3cjfgd6apte0pj5ehlsb8e0e6sjumt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.ownerLiver"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
