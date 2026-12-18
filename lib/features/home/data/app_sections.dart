@@ -5,6 +5,7 @@ import 'package:liver/features/maintenance/data/maintenance_repository.dart';
 import 'package:liver/features/maintenance/pages/maintenance_page.dart';
 import 'package:liver/features/memos/data/memos_repository.dart';
 import 'package:liver/features/memos/pages/memos_page.dart';
+import 'package:liver/features/reports/pages/reports_page.dart';
 import 'package:liver/features/tasks/pages/tasks_notes_page.dart';
 import 'package:liver/navigation/app_shell.dart';
 
@@ -89,5 +90,14 @@ final List<AppSection> appSections = [
     builder: (_) => const MemosPage(),
     // الشارة = عدد المذكرات العاجلة
     badge: MemosRepository.watchUrgentCount,
+  ),
+  AppSection(
+    id: 'reports',
+    title: 'إصدار التقارير',
+    cardTitle: 'إصدار التقارير',
+    emoji: '📑',
+    icon: Icons.summarize_rounded,
+    // تصدير PDF / Excel للمصروفات والصيانة والمهام والملاحظات
+    builder: (_) => const ReportsPage(),
   ),
 ];
